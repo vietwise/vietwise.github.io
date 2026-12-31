@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Trang thử tạm</title>
-<button id="b">Nạp dữ liệu thử</button><p id="k"></p>
-<script>
-b.onclick=async()=>{const t=new Date(),y=new Date(t-864e5),d=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-const p={id:'thuK',name:'Khách thử thẻ nhắc',alias:'',title:'Giao thức thử',goal:'Mục tiêu thử',phases:[{id:1,name:'Giai đoạn 1',when:''}],phase:1,reminders:[{id:'r1',time:'07:00',title:'Việc thử buổi sáng',type:'',ml:0,detail:'',genes:'',days:[1,2,3,4,5,6,7],phase:'both',star:true,core:true}],coreFlag:true,summary:[],detail:[],products:[],emergency:[],exportedAt:'2026-12-01T00:00:00Z',importedAt:y.toISOString(),since:{1:d(y)},history:[],sex:'',birth:'',height:0,gated:false};
-localStorage.setItem('ttk.v1',JSON.stringify({profiles:{thuK:p},done:{thuK:{[d(t)]:{r1:1}}},skip:{},feel:{thuK:{[d(t)]:{kg:55.5}}},active:'thuK'}));
-const c=document.createElement('canvas');c.width=c.height=80;const g=c.getContext('2d');g.fillStyle='#8a459a';g.fillRect(0,0,80,80);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg'));
-await new Promise((ok,no)=>{const r=indexedDB.open('ttk-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'k'}).createIndex('pid','pid');r.onerror=no;r.onsuccess=()=>{const x=r.result.transaction('p','readwrite');x.objectStore('p').put({k:'thu-anh-1',pid:'thuK',day:d(t),at:Date.now(),blob});x.oncomplete=()=>{r.result.close();ok()}}});k.textContent='Đã nạp'};
-</script>
