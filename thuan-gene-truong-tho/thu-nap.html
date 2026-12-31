@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Trang thử tạm</title>
+<button id="b">Nạp hồ sơ thử</button><p id="k"></p>
+<script>
+b.onclick=async()=>{for(const [db,c] of [['gpls-ho-so',{id:'thu1',kind:'client',name:'Hồ sơ thử GPLS',updatedAt:'2026-12-30T01:00:00Z',geneText:'dữ liệu thử',none:{}}],['gpes-ho-so',{id:'thu2',kind:'client',name:'Hồ sơ thử GPES',updatedAt:'2026-12-30T01:00:00Z',quiz:{}}]])
+await new Promise((ok,no)=>{const r=indexedDB.open(db,1);r.onupgradeneeded=()=>r.result.createObjectStore('clients');r.onerror=no;r.onsuccess=()=>{const t=r.result.transaction('clients','readwrite');t.objectStore('clients').put({client:c,sections:{s1:'mục thử'},log:{}},c.id);t.oncomplete=()=>{r.result.close();ok()}}});k.textContent='Đã nạp'};
+</script>
